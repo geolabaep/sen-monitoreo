@@ -1381,10 +1381,10 @@ new MutationObserver(refresh).observe(alert,{childList:true,characterData:true,s
  const originalSatelliteButton=document.getElementById('map-demo-mode');
  const canvas=document.querySelector('#inicio .gridmap');
  if(!host||!originalSatelliteButton||!canvas)return;
- const NS='http://www.w3.org/2000/svg', tileServer='https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/';
+ const NS='http://www.w3.org/2000/svg', tileServer='https://basemaps.cartocdn.com/rastertiles/voyager/';
  const control=document.createElement('div');control.className='geo-basemap-switch';control.setAttribute('role','group');control.setAttribute('aria-label','Seleccionar mapa base');
  const title=document.createElement('span');title.textContent='Mapa base';
- const street=document.createElement('button');street.type='button';street.textContent='Calles · Esri';street.title='Mapa de calles de Esri World Street Map';
+ const street=document.createElement('button');street.type='button';street.textContent='Calles · OSM';street.title='Mapa de calles estilo OpenStreetMap (CARTO Voyager)';
  const satellite=document.createElement('button');satellite.type='button';satellite.textContent='Satélite';satellite.title='Imagen satelital de Esri';
  control.append(title,street,satellite);canvas.append(control);
  const attribution=document.createElement('div');attribution.className='geo-map-attribution';canvas.append(attribution);
@@ -1440,7 +1440,7 @@ new MutationObserver(refresh).observe(alert,{childList:true,characterData:true,s
    img.setAttribute('x',String(xLeft));img.setAttribute('y',String(yTop));
    img.setAttribute('width',String(xRight-xLeft));img.setAttribute('height',String(yBottom-yTop));
    img.setAttribute('preserveAspectRatio','none');img.setAttribute('pointer-events','none');
-   img.setAttribute('href',tileServer+z+'/'+y+'/'+x);
+   img.setAttribute('href',tileServer+z+'/'+x+'/'+y+'.png');
    group.append(img);
   }
   if(current!=='osm'||batch!==generation)return;
@@ -1461,7 +1461,7 @@ new MutationObserver(refresh).observe(alert,{childList:true,characterData:true,s
    if(originalOn)originalSatelliteButton.click();
    host.classList.add('osm-on','satellite-on');
    attach();schedule();
-   attribution.replaceChildren();const a=document.createElement('a');a.href='https://www.esri.com/en-us/arcgis/products/arcgis-online/resources';a.target='_blank';a.rel='noopener noreferrer';a.textContent='Mapa de calles: Esri, HERE, OpenStreetMap contributors y GIS User Community';attribution.append(a);
+   attribution.replaceChildren();const a=document.createElement('a');a.href='https://carto.com/attributions';a.target='_blank';a.rel='noopener noreferrer';a.textContent='© OpenStreetMap contributors · © CARTO';attribution.append(a);
   }else{
    host.classList.remove('osm-on');if(layer)layer.remove();layer=null;
    // Reutilizar íntegro el mecanismo satelital que ya funcionaba.
